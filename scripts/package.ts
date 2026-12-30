@@ -1,6 +1,9 @@
 import { $ } from "bun"
 import { mkdirSync, existsSync } from "node:fs"
 import assert from "node:assert/strict"
+import {checkUrls,checkSdk} from "./public-urls.ts"
+checkSdk()
+for (const file of ["README.md","AGENTS.md","llms.txt","llms-full.txt","pricing.json"]) checkUrls(file)
 const pkg = await Bun.file("sdks/typescript/package.json").json()
 const spec = await Bun.file("sdks/openapi.json").json()
 

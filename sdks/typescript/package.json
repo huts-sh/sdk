@@ -1,6 +1,6 @@
 {
   "name": "huts.sh",
-  "version": "0.17.0-alpha.4",
+  "version": "0.17.0-alpha.5",
   "description": "Run code in Huts cloud sandboxes from TypeScript. Stream live output and download verified results.",
   "keywords": [
     "huts",

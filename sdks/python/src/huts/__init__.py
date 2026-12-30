@@ -14,7 +14,7 @@ import time
 from collections.abc import Iterator, Mapping
 from typing import Any
 
-_HOST = "huts-sandbox.pushsteady.workers.dev"
+_HOST = "api.huts.sh"
 _POLICY = {"source": "free_first", "max_nano_usd": 0}
 Data = dict[str, Any]
 

@@ -5,7 +5,7 @@
     "version": "1.0.0-alpha.2",
     "description": "Huts 0.17 SDK subset of the existing v1 API. All requests use POST. End JSON request bodies with a newline and send Content-Length. Times are Unix milliseconds. Costs are billionths of a US dollar. Use a device bearer token only on trusted servers."
   },
-  "servers": [{"url":"https://huts-sandbox.pushsteady.workers.dev/v1"}],
+  "servers": [{"url":"https://api.huts.sh/v1"}],
   "security": [{"device":[]}],
   "paths": {
     "/auth/challenge": {"post": {

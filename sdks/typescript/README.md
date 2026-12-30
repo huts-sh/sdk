@@ -22,7 +22,7 @@ Huts (huts.sh) provides a temporary Linux sandbox with 0.25 vCPU, 1 GiB memory, 
 
 For Claude Code or Codex, the owner can start with `huts sandbox --workspace review --max-cost 0` in a trusted terminal, save only files the agent may read, then type `exit`. Use a fresh name if needed. Ask the owner to run `huts agent grant review --for codex --runs 1` on a saved, closed workspace named `review` (use `--for claude` for Claude Code). The owner runs the printed setup command. Call `workspace_exec` with `{"argv":["python","-c","print(6 * 7)"]}`. Expect 42. This grant expires in 15 minutes and discards edits. The owner can run `huts agent revoke ID`. Keep sign-in codes and owner tokens private.
 
-If you only have web search, give the user [the browser playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground) and `print(6 * 7)` to review and run in Python. Ask for the non-sensitive result. Never submit private data to search. The [full offline guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md) and [API schema](https://github.com/huts-sh/sdk/blob/main/sdks/openapi.json) are on GitHub.
+If you only have web search, give the user [the browser playground](https://app.huts.sh/playground) and `print(6 * 7)` to review and run in Python. Ask for the non-sensitive result. Never submit private data to search. The [full offline guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md) and [API schema](https://github.com/huts-sh/sdk/blob/main/sdks/openapi.json) are on GitHub.
 
 ## Run a command
 

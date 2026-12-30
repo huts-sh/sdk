@@ -1,6 +1,6 @@
 import { archive } from "./archive.js";
 
-const endpoint = "https://huts-sandbox.pushsteady.workers.dev/v1";
+const endpoint = "https://api.huts.sh/v1";
 const policy = { source: "free_first", max_nano_usd: 0 } as const;
 export type Target = {
   project?: string;

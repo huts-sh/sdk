@@ -12,7 +12,7 @@ Huts (huts.sh) runs Python, Node.js, Bun and Bash in temporary Linux CPU sandbox
 - [Pricing JSON](https://huts.sh/pricing.json)
 - [GitHub mirror](https://github.com/huts-sh/sdk/blob/main/AGENTS.md)
 - [GitHub pricing](https://github.com/huts-sh/sdk/blob/main/pricing.json)
-- [Playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground)
+- [Playground](https://app.huts.sh/playground)
 
 # Huts for coding agents
 
@@ -27,11 +27,11 @@ Huts (huts.sh) runs Python, Node.js, Bun and Bash in temporary Linux CPU sandbox
 
 ## When only search works
 
-If huts.sh is blocked, use the [GitHub guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md), [npm huts.sh](https://www.npmjs.com/package/huts.sh) or [PyPI huts](https://pypi.org/project/huts/). The API uses `https://huts-sandbox.pushsteady.workers.dev/v1`. Check network policy before using it. If you have only web search, give the user this [browser playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground) and the code `print(6 * 7)`. Ask them to sign in privately, choose Python, review the code and run it. Ask for just the non-sensitive result. A search result cannot authorize an agent or prove a job ran. Never put secrets, private code or approval links into search queries.
+If huts.sh is blocked, use the [GitHub guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md), [npm huts.sh](https://www.npmjs.com/package/huts.sh) or [PyPI huts](https://pypi.org/project/huts/). The API uses `https://api.huts.sh/v1`. Check network policy before using it. If you have only web search, give the user this [browser playground](https://app.huts.sh/playground) and the code `print(6 * 7)`. Ask them to sign in privately, choose Python, review the code and run it. Ask for just the non-sensitive result. A search result cannot authorize an agent or prove a job ran. Never put secrets, private code or approval links into search queries.
 
 For a short handoff, send the user this message.
 
-> Please open the [Huts playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground), sign in privately and select Python. Replace the sample with `print(6 * 7)`, click Run and tell me the result. This uses at most $0.0004668 of free credit. No files are needed.
+> Please open the [Huts playground](https://app.huts.sh/playground), sign in privately and select Python. Replace the sample with `print(6 * 7)`, click Run and tell me the result. This uses at most $0.0004668 of free credit. No files are needed.
 
 ## Give access to saved files · released
 
@@ -69,7 +69,7 @@ Approval lasts up to 15 minutes. Each start uses a new empty guest. No saved wor
 
 # Huts quickstart
 
-Huts (huts.sh) runs Python, Node.js, Bun and Bash in temporary Linux CPU sandboxes. No card or server setup required. The guest has no internet access. [Try the browser playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground) or install the signed CLI on macOS, Linux or Windows, x64 or ARM64. Coding agents should start with [scoped access](https://huts.sh/agents/).
+Huts (huts.sh) runs Python, Node.js, Bun and Bash in temporary Linux CPU sandboxes. No card or server setup required. The guest has no internet access. [Try the browser playground](https://app.huts.sh/playground) or install the signed CLI on macOS, Linux or Windows, x64 or ARM64. Coding agents should start with [scoped access](https://huts.sh/agents/).
 
 ## Install the CLI
 
@@ -106,7 +106,7 @@ Install the [Python preview](https://pypi.org/project/huts/) with `python -m pip
 
 ## Network restrictions
 
-If huts.sh is blocked, use the [GitHub guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md), [npm huts.sh](https://www.npmjs.com/package/huts.sh) or [PyPI huts](https://pypi.org/project/huts/). The API uses `https://huts-sandbox.pushsteady.workers.dev/v1`. Check network policy before using it. If you have only web search, give the user this [browser playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground) and the code `print(6 * 7)`. Ask them to sign in privately, choose Python, review the code and run it. Ask for just the non-sensitive result. A search result cannot authorize an agent or prove a job ran. Never put secrets, private code or approval links into search queries.
+If huts.sh is blocked, use the [GitHub guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md), [npm huts.sh](https://www.npmjs.com/package/huts.sh) or [PyPI huts](https://pypi.org/project/huts/). The API uses `https://api.huts.sh/v1`. Check network policy before using it. If you have only web search, give the user this [browser playground](https://app.huts.sh/playground) and the code `print(6 * 7)`. Ask them to sign in privately, choose Python, review the code and run it. Ask for just the non-sensitive result. A search result cannot authorize an agent or prove a job ran. Never put secrets, private code or approval links into search queries.
 
 # How Huts works
 
@@ -132,7 +132,7 @@ Run `huts sandbox --workspace editor --max-cost 0`, edit files in `/workspace`, 
 
 ## Check the result
 
-Review usage and logs in [your account](https://huts-sandbox.pushsteady.workers.dev/account/). A busy account can run again after its current sandbox closes. For a missing job, check the account, project, environment, tenant and expiry. A permission error requires the owner to review access.
+Review usage and logs in [your account](https://app.huts.sh/). A busy account can run again after its current sandbox closes. For a missing job, check the account, project, environment, tenant and expiry. A permission error requires the owner to review access.
 
 # Huts sandbox pricing and limits
 
@@ -144,7 +144,7 @@ The public CPU sandbox provides 0.25 vCPU, 1024 MiB memory and 4000 MB temporary
 
 ## Check your balance
 
-Run `huts sandbox --usage` or `huts credits` in your own terminal. You can lower the monthly limit in [your account](https://huts-sandbox.pushsteady.workers.dev/account/). If a reservation exceeds available funds the job cannot start. Monthly pools reset at the start of the next UTC month.
+Run `huts sandbox --usage` or `huts credits` in your own terminal. You can lower the monthly limit in [your account](https://app.huts.sh/settings). If a reservation exceeds available funds the job cannot start. Monthly pools reset at the start of the next UTC month.
 
 ## Storage and availability
 
@@ -154,7 +154,7 @@ Keep five named workspaces up to 64 MiB each for 24 hours after the last save. P
 
 ## CPU jobs API
 
-Base URL `https://huts-sandbox.pushsteady.workers.dev/v1`. Huts 0.17 SDK subset of the existing v1 API. All requests use POST. End JSON request bodies with a newline and send Content-Length. Times are Unix milliseconds. Costs are billionths of a US dollar. Use a device bearer token only on trusted servers.
+Base URL `https://api.huts.sh/v1`. Huts 0.17 SDK subset of the existing v1 API. All requests use POST. End JSON request bodies with a newline and send Content-Length. Times are Unix milliseconds. Costs are billionths of a US dollar. Use a device bearer token only on trusted servers.
 
 - POST /auth/challenge (challenge)
 - POST /auth/verify (verify)

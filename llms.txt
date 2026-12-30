@@ -12,4 +12,4 @@ Huts (huts.sh) runs Python, Node.js, Bun and Bash in temporary Linux CPU sandbox
 - [Pricing JSON](https://huts.sh/pricing.json)
 - [GitHub mirror](https://github.com/huts-sh/sdk/blob/main/AGENTS.md)
 - [GitHub pricing](https://github.com/huts-sh/sdk/blob/main/pricing.json)
-- [Playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground)
+- [Playground](https://app.huts.sh/playground)
