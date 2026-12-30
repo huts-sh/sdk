@@ -1,0 +1,88 @@
+name: Publish SDKs
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Build both packages and choose which ones to publish
+        type: choice
+        required: true
+        default: check
+        options: [check, npm, pypi, both]
+
+permissions:
+  contents: read
+concurrency:
+  group: sdk-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'huts-sh/sdk' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.5.0'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Build and verify both distributions
+        run: |
+          python -m pip install build==1.6.1 twine==7.0.0
+          bun install --frozen-lockfile --ignore-scripts
+          bun run package
+          sha256sum packages/*/* >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-dist
+          path: packages/
+          if-no-files-found: error
+          retention-days: 7
+
+  npm:
+    needs: build
+    if: inputs.registry == 'npm' || inputs.registry == 'both'
+    environment: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdk-dist
+          path: packages
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Publish huts.sh via npm trusted publishing
+        run: |
+          npm --version
+          npm publish ./packages/npm/huts.sh-*.tgz --ignore-scripts --access public --tag latest --registry=https://registry.npmjs.org/
+
+  pypi:
+    needs: build
+    if: inputs.registry == 'pypi' || inputs.registry == 'both'
+    environment: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdk-dist
+          path: packages
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: packages/pypi/

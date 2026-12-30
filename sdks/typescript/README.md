@@ -1,0 +1,84 @@
+# Huts for TypeScript
+
+Run CPU jobs on [Huts](https://huts.sh) from Bun or Node.js 22+ using ES modules. This alpha uses free compute only. It has no runtime dependencies.
+
+```sh
+npm install huts.sh
+```
+
+See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior.
+
+## Run a command
+
+Save this example as `hello.mjs` and run `node hello.mjs` in a private terminal. It sends a one-time email code, runs Python in a temporary sandbox and signs out this session.
+
+```js
+import { Huts } from "huts.sh";
+import { createInterface } from "node:readline/promises";
+import { stdin, stdout } from "node:process";
+
+const terminal = createInterface({ input: stdin, output: stdout });
+try {
+  const challenge = await Huts.challenge((await terminal.question("Email? ")).trim());
+  const code = (await terminal.question("Email code? ")).trim();
+  const client = await Huts.verify(challenge, code);
+  try {
+    for await (const event of client.stream(["python", "-c", "print(6 * 7)"])) {
+      if ("stdout" in event) stdout.write(event.stdout);
+      if ("stderr" in event) process.stderr.write(event.stderr);
+      if ("exit_code" in event) process.exitCode = event.exit_code;
+    }
+  } finally {
+    await client.logout();
+  }
+} finally {
+  terminal.close();
+}
+```
+
+## Submit a project
+
+Use the following inside the signed-in session. Save the ID before submitting. If the connection drops, retry with the same ID and unchanged inputs to avoid duplicate work.
+
+```ts
+import { newJobId } from "huts.sh";
+
+const id = newJobId();
+console.log(id);
+await client.submit({
+  id,
+  argv: ["python", "report.py"],
+  files: {
+    "requirements.lock": "more-itertools==10.6.0\n",
+    "report.py": "from pathlib import Path\nprint('Writing result')\nPath('result.txt').write_text('42')\n",
+  },
+  output: "result.txt",
+});
+const job = await client.wait(id);
+if (job.status === "succeeded") {
+  console.log(new TextDecoder().decode(await client.fetch(id)));
+}
+```
+
+Use `client.list()`, `status(id)`, `logs(id)`, `cancel(id)` and `delete(id)` to manage jobs. Results expire after one hour. The client checks the free-only quote before upload and verifies the downloaded file. Only include files you intend to upload.
+
+## Follow a project
+
+After submitting, use this loop in place of `wait`. Start with no cursor or load the last cursor you saved for this ID.
+
+```ts
+let cursor: string | undefined;
+for await (const event of client.follow(id, { cursor })) {
+  if ("job" in event) {
+    console.log(event.job.status);
+  } else {
+    process.stdout.write(event.stdout);
+    process.stderr.write(event.stderr);
+  }
+  cursor = event.cursor;
+}
+```
+
+To resume across processes, persist the cursor after handling each event. The SDK retries transient read errors up to three times. Break the loop or pass an `AbortSignal` as `{ cursor, signal }` to detach. Only `cancel(id)` stops the job.
+
+Device credentials grant account access. Use this client in trusted processes and keep credentials out of browser bundles, logs and projects. The CLI uses a separate installer at [huts.sh](https://huts.sh).

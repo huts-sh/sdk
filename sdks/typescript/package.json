@@ -1,0 +1,29 @@
+{
+  "name": "huts.sh",
+  "version": "0.17.0-alpha.2",
+  "description": "Run CPU jobs on Huts, stream commands and retrieve verified results from TypeScript.",
+  "homepage": "https://huts.sh/api/",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huts-sh/sdk.git",
+    "directory": "sdks/typescript"
+  }
+}

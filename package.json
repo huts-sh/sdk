@@ -1,0 +1,12 @@
+{
+  "name": "huts-sdk-release",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "package": "bun scripts/package.ts"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  }
+}

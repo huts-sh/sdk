@@ -1,0 +1,102 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Huts CPU jobs",
+    "version": "1.0.0-alpha.2",
+    "description": "Huts 0.17 SDK subset of the existing v1 API. All requests use POST. End JSON request bodies with a newline and send Content-Length. Times are Unix milliseconds. Costs are billionths of a US dollar. Use a device bearer token only on trusted servers."
+  },
+  "servers": [{"url":"https://huts-sandbox.pushsteady.workers.dev/v1"}],
+  "security": [{"device":[]}],
+  "paths": {
+    "/auth/challenge": {"post": {
+      "operationId":"challenge","security":[],
+      "requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["email"],"properties":{"email":{"type":"string","format":"email"}}}}}},
+      "responses":{"200":{"description":"Challenge sent","content":{"application/json":{"schema":{"type":"object","required":["id"],"properties":{"id":{"type":"string"}}}}}},"default":{"$ref":"#/components/responses/Error"}}
+    }},
+    "/auth/verify": {"post": {
+      "operationId":"verify","security":[],
+      "requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["id","code"],"properties":{"id":{"type":"string"},"code":{"type":"string","pattern":"^[0-9]{8}$"}}}}}},
+      "responses":{"200":{"description":"Private device credential","content":{"application/json":{"schema":{"type":"object","required":["token"],"properties":{"token":{"type":"string","pattern":"^cpu_[a-f0-9]{64}$"}}}}}},"default":{"$ref":"#/components/responses/Error"}}
+    }},
+    "/auth/logout": {"post":{
+      "operationId":"logout","requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","maxProperties":0}}}},"responses":{"200":{"description":"Device revoked"},"default":{"$ref":"#/components/responses/Error"}}
+    }},
+    "/scoped/quote": {
+      "parameters":[{"$ref":"#/components/parameters/Project"},{"$ref":"#/components/parameters/Environment"},{"$ref":"#/components/parameters/Tenant"}],
+      "post":{"operationId":"quote",
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Policy"},{"type":"object","required":["seconds"],"properties":{"seconds":{"const":60}}}]}}}},
+        "responses":{"200":{"description":"Validate scope, expiry and free hold before uploading","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Quote"}}}},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/scoped/project": {
+      "parameters":[{"$ref":"#/components/parameters/Project"},{"$ref":"#/components/parameters/Environment"},{"$ref":"#/components/parameters/Tenant"}],
+      "post":{"operationId":"submit",
+        "description":"One UTF-8 Submission JSON line (max 16384 bytes), LF, then a canonical USTAR archive (max 4194304 bytes). See https://huts.sh/api/#submit for the wire format. A matching replay returns the same job. Reusing the ID with different content returns 409.",
+        "requestBody":{"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"},"x-metadata-schema":{"$ref":"#/components/schemas/Submission"}}}},
+        "responses":{"200":{"description":"Accepted or existing job","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Job"}}}},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/scoped/runs": {
+      "parameters":[{"$ref":"#/components/parameters/Project"},{"$ref":"#/components/parameters/Environment"},{"$ref":"#/components/parameters/Tenant"}],
+      "post":{"operationId":"runs",
+        "description":"Use follow to read an existing job without starting compute. Omit cursor to replay retained output or send the last processed event cursor. Read again after 400 ms while done is false. The last event contains the terminal job. A terminal cursor returns an empty completed page. An invalid or foreign cursor returns 400 invalid_cursor. Expired, deleted or invisible jobs return 404 run_missing.",
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{"oneOf":[
+          {"type":"object","required":["action"],"properties":{"action":{"const":"list"}}},
+          {"type":"object","required":["action","id"],"properties":{"action":{"const":"follow"},"id":{"$ref":"#/components/schemas/JobID"},"cursor":{"$ref":"#/components/schemas/Cursor"}}},
+          {"type":"object","required":["action","id"],"properties":{"action":{"enum":["status","logs","fetch","cancel","delete"]},"id":{"$ref":"#/components/schemas/JobID"}}}
+        ]}}}},
+        "responses":{"200":{"description":"Job, job list, output page, artifact or deletion acknowledgement. Cancellation may return cancelling until cleanup finishes.","content":{"application/json":{"schema":{"oneOf":[
+          {"$ref":"#/components/schemas/Job"},
+          {"$ref":"#/components/schemas/OutputPage"},
+          {"type":"object","required":["runs"],"properties":{"runs":{"type":"array","items":{"$ref":"#/components/schemas/Job"}}}},
+          {"type":"object","required":["artifact","encoded"],"properties":{"artifact":{"$ref":"#/components/schemas/Artifact"},"encoded":{"type":"string","contentEncoding":"base64"}}},
+          {"type":"object","required":["id","status"],"properties":{"id":{"$ref":"#/components/schemas/JobID"},"status":{"const":"deleted"}}}
+        ]}}}},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/scoped/stream": {
+      "parameters":[{"$ref":"#/components/parameters/Project"},{"$ref":"#/components/parameters/Environment"},{"$ref":"#/components/parameters/Tenant"}],
+      "post":{"operationId":"stream",
+        "description":"Stream a new one-off command. This endpoint cannot attach to or replay a project job.",
+        "requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","required":["argv","billing"],"properties":{"argv":{"$ref":"#/components/schemas/Argv"},"billing":{"$ref":"#/components/schemas/Billing"}}}}}},
+        "responses":{"200":{"description":"Newline-delimited JSON. Each line contains stdout or stderr, ending with exit_code and receipt or an error.","content":{"application/x-ndjson":{"schema":{"type":"string"}}}},"default":{"$ref":"#/components/responses/Error"}}
+      }
+    }
+  },
+  "components":{
+    "securitySchemes":{"device":{"type":"http","scheme":"bearer"}},
+    "parameters":{
+      "Project":{"name":"X-Huts-Project","in":"header","required":true,"schema":{"type":"string","default":"default"}},
+      "Environment":{"name":"X-Huts-Environment","in":"header","required":true,"schema":{"type":"string","default":"dev"}},
+      "Tenant":{"name":"X-Huts-Tenant","in":"header","schema":{"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"}}
+    },
+    "responses":{"Error":{"description":"Stable error code, including unauthorized, scope_denied, run_missing, run_conflict, job_limit, invalid_quote, invalid_cursor and busy.","content":{"application/json":{"schema":{"type":"object","required":["error"],"properties":{"error":{"type":"string"}}}}}}},
+    "schemas":{
+      "Policy":{"type":"object","required":["source","max_nano_usd"],"properties":{"source":{"const":"free_first"},"max_nano_usd":{"const":0}}},
+      "Billing":{"allOf":[{"$ref":"#/components/schemas/Policy"},{"type":"object","required":["quote_id"],"properties":{"quote_id":{"type":"string"}}}]},
+      "Quote":{"allOf":[{"$ref":"#/components/schemas/Policy"},{"type":"object","required":["id","seconds","scope","expires_at","rate_nano_usd_per_second","hold_nano_usd","trial_hold_nano_usd","prepaid_hold_nano_usd"],"properties":{
+        "id":{"type":"string"},"seconds":{"const":60},"scope":{"type":"object"},"expires_at":{"type":"integer"},"rate_nano_usd_per_second":{"type":"integer"},"hold_nano_usd":{"type":"integer"},"trial_hold_nano_usd":{"type":"integer"},"prepaid_hold_nano_usd":{"const":0}
+      }}]},
+      "Cursor":{"type":"string","minLength":1,"description":"Opaque checkpoint valid for the original job until deletion or expiry."},
+      "OutputPage":{"type":"object","required":["done","events"],"properties":{
+        "done":{"type":"boolean"},
+        "events":{"type":"array","items":{"oneOf":[
+          {"type":"object","required":["cursor","stdout","stderr"],"properties":{"cursor":{"$ref":"#/components/schemas/Cursor"},"stdout":{"type":"string"},"stderr":{"type":"string"}}},
+          {"type":"object","required":["cursor","job"],"properties":{"cursor":{"$ref":"#/components/schemas/Cursor"},"job":{"$ref":"#/components/schemas/Job"}}}
+        ]}}
+      }},
+      "JobID":{"type":"string","pattern":"^[a-f0-9]{32}$"},
+      "Argv":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":256},
+      "Submission":{"type":"object","required":["argv","id","output","billing"],"properties":{
+        "id":{"$ref":"#/components/schemas/JobID"},"argv":{"$ref":"#/components/schemas/Argv"},"output":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$"},
+        "billing":{"oneOf":[{"$ref":"#/components/schemas/Billing"},{"allOf":[{"$ref":"#/components/schemas/Policy"},{"type":"object","required":["replay_only"],"properties":{"replay_only":{"const":true}}}]}]}
+      }},
+      "Artifact":{"type":"object","required":["name","bytes","sha256"],"properties":{"name":{"type":"string"},"bytes":{"type":"integer","maximum":262144},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
+      "Job":{"type":"object","required":["id","status","started_at","expires_at"],"properties":{
+        "id":{"$ref":"#/components/schemas/JobID"},"status":{"enum":["running","cancelling","succeeded","failed","cancelled","interrupted"]},
+        "started_at":{"type":"integer"},"expires_at":{"type":"integer"},"exit_code":{"type":"integer"},"scope":{"type":"object"},"receipt":{"type":["object","null"]},
+        "stdout":{"type":"string"},"stderr":{"type":"string"},"artifact":{"$ref":"#/components/schemas/Artifact"}
+      }}
+    }
+  }
+}

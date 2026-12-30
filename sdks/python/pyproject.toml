@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "huts"
+version = "0.17.0a2"
+requires-python = ">=3.10"
+description = "Run CPU jobs on Huts, stream commands and retrieve verified results from Python."
+readme = "README.md"
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3 :: Only"]
+
+[project.urls]
+Homepage = "https://huts.sh"
+Documentation = "https://huts.sh/api/"
+Source = "https://github.com/huts-sh/sdk"
+
+[tool.setuptools.packages.find]
+where = ["src"]
