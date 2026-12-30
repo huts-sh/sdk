@@ -22,6 +22,6 @@ This checks local installations of the npm tarball and Python wheel. The generat
 
 ## Release
 
-Run **Publish SDKs** manually on `main`. The default `check` builds and verifies the packages without publishing. For a release, bump each selected package to an unpublished version, review the commit and choose `npm`, `pypi` or `both`. Check the package names, versions and SHA-256 digests in the build summary before approving the `release` environment. The npm job sets the latest tag, including for preview builds.
+A push to `main` runs the tests, builds both SDKs and checks clean installs. After CI passes, GitHub Actions publishes each new version automatically through the `release` environment. Bump the relevant version in `sdks/typescript/package.json` or `sdks/python/pyproject.toml` when the SDK is ready for release. New npm releases use the `latest` tag, including previews.
 
-Each registry trusts the GitHub Actions workflow `publish.yml` in the `release` environment. Only publishing jobs request OIDC credentials. If one registry succeeds and the other fails, rerun only the failed job.
+Already published versions are skipped. If a registry lookup fails, neither upload starts. To retry a partial release, rerun the failed job or push a fix to `main`. Running **Publish SDKs** manually only checks the build and version history. Only the two upload jobs have permission to request OIDC credentials.
