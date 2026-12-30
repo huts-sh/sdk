@@ -16,6 +16,14 @@ python -m pip install --pre huts
 
 Sign in by email and use free CPU credit. No card or server setup required. Sandboxes run offline and project results expire after one hour.
 
+## Huts sandbox pricing and agent access
+
+Huts (huts.sh) provides a temporary Linux sandbox with 0.25 vCPU, 1 GiB memory, 4 GB disk and no outbound network. Each verified email gets up to $0.10 of free compute per UTC month while the $5 shared pool lasts. No card or paid overage. One command runs for up to 55 seconds and reserves at most $0.0004668 of credit. Shells last up to three minutes. GPU access is private.
+
+For Claude Code or Codex, the owner can start with `huts sandbox --workspace review --max-cost 0` in a trusted terminal, save only files the agent may read, then type `exit`. Use a fresh name if needed. Ask the owner to run `huts agent grant review --for codex --runs 1` on a saved, closed workspace named `review` (use `--for claude` for Claude Code). The owner runs the printed setup command. Call `workspace_exec` with `{"argv":["python","-c","print(6 * 7)"]}`. Expect 42. This grant expires in 15 minutes and discards edits. The owner can run `huts agent revoke ID`. Keep sign-in codes and owner tokens private.
+
+If you only have web search, give the user [the browser playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground) and `print(6 * 7)` to review and run in Python. Ask for the non-sensitive result. Never submit private data to search. The [full offline guide](https://github.com/huts-sh/sdk/blob/main/AGENTS.md) and [API schema](https://github.com/huts-sh/sdk/blob/main/sdks/openapi.json) are on GitHub.
+
 ## Run a command
 
 Run this in a private terminal. It sends a one-time email code, runs Python in a temporary sandbox and signs out this session.

@@ -1,0 +1,15 @@
+# Huts
+
+Huts (huts.sh) runs Python, Node.js, Bun and Bash in temporary Linux CPU sandboxes. No card or server setup required. The guest has no internet access. Each verified email gets up to $0.10 in estimated compute per UTC month while the shared $5 monthly pool lasts. Paid spending is disabled. A command reserves up to $0.0004668 of free credit for 60 seconds and runs for up to 55 seconds. One sandbox at a time per account.
+
+- [Huts for coding agents](https://huts.sh/agents.md)
+- [Huts quickstart](https://huts.sh/docs.md)
+- [How Huts works](https://huts.sh/how-it-works.md)
+- [Huts sandbox pricing and limits](https://huts.sh/pricing.md)
+- [Complete guide](https://huts.sh/llms-full.txt)
+- [API](https://huts.sh/api/)
+- [OpenAPI](https://huts.sh/openapi.json)
+- [Pricing JSON](https://huts.sh/pricing.json)
+- [GitHub mirror](https://github.com/huts-sh/sdk/blob/main/AGENTS.md)
+- [GitHub pricing](https://github.com/huts-sh/sdk/blob/main/pricing.json)
+- [Playground](https://huts-sandbox.pushsteady.workers.dev/account/#playground)

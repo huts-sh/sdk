@@ -1,0 +1,27 @@
+{
+  "currency": "USD",
+  "plan": "Free CPU",
+  "paid_spend_enabled": false,
+  "monthly_reset": "UTC",
+  "per_verified_email_cents": 10,
+  "shared_pool_cents": 500,
+  "cpu_milli": 250,
+  "memory_mib": 1024,
+  "temporary_disk_mb": 4000,
+  "internet": false,
+  "concurrency_per_account": 1,
+  "estimated_nano_usd_per_second": 7780,
+  "command_timeout_seconds": 55,
+  "command_hold_seconds": 60,
+  "shell_seconds": 180,
+  "workspace": {
+    "names": 5,
+    "max_mib": 64,
+    "hours_after_save": 24
+  },
+  "project": {
+    "upload_mib": 4,
+    "result_kib": 256,
+    "retention_hours": 1
+  }
+}
