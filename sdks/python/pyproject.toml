@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "huts"
-version = "0.17.0a3"
+version = "0.17.0a4"
 requires-python = ">=3.10"
-description = "Run CPU jobs on Huts, stream commands and retrieve verified results from Python."
+description = "Run code in Huts cloud sandboxes from Python. Stream live output and download verified results."
+keywords = ["huts", "sandbox", "cloud", "compute", "sdk"]
 readme = "README.md"
 classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3 :: Only"]
 

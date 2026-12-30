@@ -1,7 +1,15 @@
 {
   "name": "huts.sh",
-  "version": "0.17.0-alpha.3",
-  "description": "Run CPU jobs on Huts, stream commands and retrieve verified results from TypeScript.",
+  "version": "0.17.0-alpha.4",
+  "description": "Run code in Huts cloud sandboxes from TypeScript. Stream live output and download verified results.",
+  "keywords": [
+    "huts",
+    "sandbox",
+    "cloud",
+    "compute",
+    "sdk",
+    "typescript"
+  ],
   "homepage": "https://huts.sh/api/",
   "publishConfig": {
     "access": "public",

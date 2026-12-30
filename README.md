@@ -1,10 +1,25 @@
+<a href="https://huts.sh"><img src="https://raw.githubusercontent.com/huts-sh/sdk/main/assets/huts.png" width="72" height="72" alt="Huts"></a>
+
 # Huts SDKs
 
-Submit Python projects, follow live output from a saved cursor, cancel jobs and download verified results. This preview uses free CPU compute on [Huts](https://huts.sh).
+Run code in a cloud sandbox from Python or TypeScript. Stream output as it arrives, reconnect after a dropped connection and download a verified result.
 
-- [TypeScript](sdks/typescript/README.md) · `npm install huts.sh`
-- [Python](sdks/python/README.md) · `python -m pip install --pre huts`
-- [API reference](https://huts.sh/api/) · [OpenAPI 3.1](sdks/openapi.json)
+[Huts](https://huts.sh) · [API reference](https://huts.sh/api/) · [OpenAPI 3.1](sdks/openapi.json)
+
+## Run your first command
+
+Choose a client and follow its quickstart to run `6 * 7` in a temporary Linux sandbox. Both SDKs are in alpha. Sign in by email and use free CPU credit. No card or server setup required.
+
+| Quickstart | Install | Runtime |
+| --- | --- | --- |
+| [Python](sdks/python/README.md#run-a-command) | `python -m pip install --pre huts` | Python 3.10+ |
+| [TypeScript](sdks/typescript/README.md#run-a-command) | `npm install huts.sh` | Bun or Node.js 22+ |
+
+## Take a job from submission to download
+
+Upload a Python project from either client, follow its output and fetch a result file. Save the job ID so you can pick up where you left off. Projects run offline. Logs and results expire after one hour.
+
+[Python project example](sdks/python/README.md#submit-a-project) · [TypeScript project example](sdks/typescript/README.md#submit-a-project)
 
 Use the SDKs on trusted machines. Device credentials have account access. Keep them out of browser code, submitted files and command output.
 

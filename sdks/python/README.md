@@ -1,12 +1,20 @@
+<a href="https://huts.sh"><img src="https://raw.githubusercontent.com/huts-sh/sdk/main/assets/huts.png" width="72" height="72" alt="Huts"></a>
+
 # Huts for Python
 
-Run CPU jobs on [Huts](https://huts.sh) from Python 3.10 or later. This alpha uses free compute only. It has no runtime dependencies.
+Run code in a cloud sandbox from Python. Stream output as it arrives, reconnect after a dropped connection and download a verified result.
+
+[Huts](https://huts.sh) · [API reference](https://huts.sh/api/) · [GitHub](https://github.com/huts-sh/sdk) · [TypeScript SDK](https://www.npmjs.com/package/huts.sh)
+
+## Install
+
+Use Python 3.10 or later. This alpha has no runtime dependencies.
 
 ```sh
 python -m pip install --pre huts
 ```
 
-See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior. The [SDK repository](https://github.com/huts-sh/sdk) includes both clients and the [OpenAPI contract](https://huts.sh/openapi.json).
+Sign in by email and use free CPU credit. No card or server setup required. Sandboxes run offline and project results expire after one hour.
 
 ## Run a command
 
@@ -27,6 +35,8 @@ try:
 finally:
     client.logout()
 ```
+
+You should see `42`. To try the project example, put the next snippet inside the signed-in `try` block before logout.
 
 ## Submit a project
 

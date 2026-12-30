@@ -1,18 +1,26 @@
+<a href="https://huts.sh"><img src="https://raw.githubusercontent.com/huts-sh/sdk/main/assets/huts.png" width="72" height="72" alt="Huts"></a>
+
 # Huts for TypeScript
 
-Run CPU jobs on [Huts](https://huts.sh) from Bun or Node.js 22+ using ES modules. This alpha uses free compute only. It has no runtime dependencies.
+Run code in a cloud sandbox from TypeScript. Stream output as it arrives, reconnect after a dropped connection and download a verified result.
+
+[Huts](https://huts.sh) · [API reference](https://huts.sh/api/) · [GitHub](https://github.com/huts-sh/sdk) · [Python SDK](https://pypi.org/project/huts/)
+
+## Install
+
+Use Bun or Node.js 22+ using ES modules. This alpha has no runtime dependencies.
 
 ```sh
 npm install huts.sh
 ```
 
-See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior. The [SDK repository](https://github.com/huts-sh/sdk) includes both clients and the [OpenAPI contract](https://huts.sh/openapi.json).
+Sign in by email and use free CPU credit. No card or server setup required. Sandboxes run offline and project results expire after one hour.
 
 ## Run a command
 
-Save this example as `hello.mjs` and run `node hello.mjs` in a private terminal. It sends a one-time email code, runs Python in a temporary sandbox and signs out this session.
+Save this example as `hello.ts` and run `bun hello.ts` or `node --experimental-strip-types hello.ts` in a private terminal. It sends a one-time email code, runs Python in a temporary sandbox and signs out this session.
 
-```js
+```ts
 import { Huts } from "huts.sh";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
@@ -35,6 +43,8 @@ try {
   terminal.close();
 }
 ```
+
+You should see `42`. To try the project example, put the next snippet inside the signed-in `try` block before logout.
 
 ## Submit a project
 
