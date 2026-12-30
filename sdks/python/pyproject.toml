@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "huts"
-version = "0.17.0a2"
+version = "0.17.0a3"
 requires-python = ">=3.10"
 description = "Run CPU jobs on Huts, stream commands and retrieve verified results from Python."
 readme = "README.md"

@@ -6,7 +6,7 @@ Run CPU jobs on [Huts](https://huts.sh) from Bun or Node.js 22+ using ES modules
 npm install huts.sh
 ```
 
-See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior.
+See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior. The [SDK repository](https://github.com/huts-sh/sdk) includes both clients and the [OpenAPI contract](https://huts.sh/openapi.json).
 
 ## Run a command
 

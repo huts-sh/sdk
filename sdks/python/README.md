@@ -3,10 +3,10 @@
 Run CPU jobs on [Huts](https://huts.sh) from Python 3.10 or later. This alpha uses free compute only. It has no runtime dependencies.
 
 ```sh
-python -m pip install huts
+python -m pip install --pre huts
 ```
 
-See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior.
+See the [API reference](https://huts.sh/api/) for authentication, project limits and retry behavior. The [SDK repository](https://github.com/huts-sh/sdk) includes both clients and the [OpenAPI contract](https://huts.sh/openapi.json).
 
 ## Run a command
 

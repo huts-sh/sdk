@@ -1,6 +1,6 @@
 {
   "name": "huts.sh",
-  "version": "0.17.0-alpha.2",
+  "version": "0.17.0-alpha.3",
   "description": "Run CPU jobs on Huts, stream commands and retrieve verified results from TypeScript.",
   "homepage": "https://huts.sh/api/",
   "publishConfig": {
