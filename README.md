@@ -33,6 +33,8 @@ Use the SDKs on trusted machines. Device credentials have account access. Keep t
 
 ## Build and verify
 
+To check a commit from `huts-sh[bot]`, open it on GitHub and select **Verified** to inspect the signature.
+
 Use a fresh checkout with Bun 1.5.0, Node.js 24 and Python 3.13 in a virtual environment.
 
 ```sh
